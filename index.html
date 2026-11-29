@@ -577,6 +577,57 @@ body.clay-on #brandName{letter-spacing:.06em}
   .hud-meta{font-size:14px}
   body.panel-open .brand-sub .edu{display:none}
 }
+
+/* ================= v2.19 · 未来规划展台 ================= */
+.plan3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.plan3 .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 17px 15px;position:relative;box-shadow:0 10px 30px rgba(24,45,90,.055)}
+.plan3 .pcard .pno{font-size:14px;letter-spacing:2.2px;color:#b08a4a;font-variant-numeric:tabular-nums}
+.plan3 .pcard h4{margin:5px 0 8px;font-size:25px;line-height:1.34;color:#16233a;font-family:var(--serif);font-weight:600}
+.plan3 .pcard p{margin:0;font-size:22px;line-height:1.62;color:#4a5768}
+.plan3 .pcard em{display:block;margin-top:9px;font-style:normal;font-size:16px;letter-spacing:1.2px;color:#a58a5c;text-transform:uppercase}
+.vtl{position:relative;margin:18px 0 6px;padding-left:28px}
+.vtl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,#c9a66b,rgba(201,166,107,.18))}
+.vtl .row{position:relative;margin-bottom:16px}
+.vtl .row::before{content:"";position:absolute;left:-24px;top:7px;width:11px;height:11px;border-radius:50%;background:#c9a66b;box-shadow:0 0 0 4px rgba(201,166,107,.14)}
+.vtl .row.done::before{background:#8fae94;box-shadow:0 0 0 4px rgba(143,174,148,.16)}
+.vtl .row b{font-size:23px;color:#1a2839;letter-spacing:.2px}
+.vtl .row .st{display:inline-block;margin-left:9px;font-size:15px;padding:2px 9px;border-radius:999px;background:#f3ece0;color:#8a6a3a;vertical-align:2px}
+.vtl .row.done .st{background:#e9f2ea;color:#3d7250}
+.vtl .row p{margin:5px 0 0;font-size:20px;line-height:1.62;color:#56647a}
+.plan-note{font-size:16px;color:#8b95a4;letter-spacing:.3px;margin-top:4px}
+
+/* ================= v2.19 · 夜间黑金皮肤 ================= */
+body.mood-night .panel{background:linear-gradient(160deg,rgba(14,19,34,.94),rgba(11,15,27,.96) 55%,rgba(20,16,12,.94));
+  border-left:1px solid rgba(255,205,120,.22);box-shadow:-30px 0 90px rgba(0,0,0,.55)}
+body.mood-night .panel-head{background:linear-gradient(180deg,rgba(255,205,120,.07),transparent);border-bottom-color:rgba(255,205,120,.16)}
+body.mood-night .panel-head::after{background:radial-gradient(closest-side,rgba(201,166,107,.3),rgba(90,70,140,.16) 58%,transparent 74%)}
+body.mood-night .panel-head h2{color:#f7e8c9;text-shadow:0 0 26px rgba(255,200,110,.22)}
+body.mood-night .panel-head p{color:#cdc4b2}
+body.mood-night .panel-head .eyebrow{color:#c9a66b}
+body.mood-night .panel-head .bar{background:rgba(255,255,255,.1)}
+body.mood-night .panel-head .bar i{background:linear-gradient(90deg,#c9a66b,#f7dfa4)}
+body.mood-night .panel-body p,body.mood-night .card p,body.mood-night .card li{color:#d7cfbd}
+body.mood-night .card,body.mood-night .stat,body.mood-night .hobby-card,body.mood-night .contact-row,body.mood-night .pcard{background:rgba(255,255,255,.055);border-color:rgba(255,205,120,.2);box-shadow:none}
+body.mood-night .card h3,body.mood-night .pcard h4,body.mood-night .stat b{color:#f5e6c6}
+body.mood-night .card .meta,body.mood-night .panel-body .dashed,body.mood-night .foot-note{color:#a99f8b}
+body.mood-night .tabs{background:rgba(255,255,255,.07)}
+body.mood-night .tabs button{color:#c8bfae}
+body.mood-night .tabs button.on{background:rgba(255,205,120,.16);color:#ffe9bf;box-shadow:0 0 0 1px rgba(255,205,120,.28)}
+body.mood-night .chip{background:rgba(255,255,255,.09);color:#e6dcc7;border-color:rgba(255,205,120,.22)}
+body.mood-night .chip.blue{background:rgba(120,170,255,.16);color:#d6e4ff}
+body.mood-night .sec-title{color:#c9a66b}
+body.mood-night .quote{color:#e9dcc0;background:linear-gradient(90deg,rgba(201,166,107,.12),transparent);border-left-color:#c9a66b}
+body.mood-night .close{background:rgba(255,255,255,.08);border-color:rgba(255,205,120,.25);color:#e9dcc0}
+body.mood-night .dock{background:rgba(12,17,30,.78);border-color:rgba(255,205,120,.24);box-shadow:0 18px 48px rgba(0,0,0,.45)}
+body.mood-night .dock button{color:#dbd1bd}
+body.mood-night .dock button.active{background:rgba(255,205,120,.16);color:#ffe9bf}
+body.mood-night .pill{background:rgba(22,28,44,.7);border-color:rgba(255,205,120,.26);color:#f0e3c8}
+body.mood-night .tag{background:rgba(10,14,24,.82);border-color:rgba(255,205,120,.35);color:#f6e7c8}
+body.mood-night .tag.on{background:#b8873f;color:#100d09}
+body.mood-night #vignette{background:radial-gradient(125% 105% at 50% 42%,rgba(0,0,0,0) 44%,rgba(4,7,16,.55) 88%,rgba(2,4,10,.75) 100%);mix-blend-mode:multiply}
+body.mood-night canvas#scene{filter:saturate(1.05) brightness(.92) contrast(1.06)}
+body.mood-night .qr-card,body.mood-night .mail-card{background:rgba(255,255,255,.05)}
+body.mood-night .mail-card input,body.mood-night .mail-card textarea{background:rgba(255,255,255,.08);border-color:rgba(255,205,120,.22);color:#efe6d3}
 </style>
 </head>
 <body>
@@ -600,7 +651,7 @@ body.clay-on #brandName{letter-spacing:.06em}
 
 <div class="hud hud-meta">
   <span>LOCAL <b id="metaClock">--:--</b></span>
-  <span>V2.18 · 单文件 3D 作品集</span>
+  <span>V2.19 · 单文件 3D 作品集</span>
 </div>
 
 
@@ -610,6 +661,7 @@ body.clay-on #brandName{letter-spacing:.06em}
 <div class="hud dock" id="dock">
   <button data-go="about"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="lbl">关于</span></button>
   <button data-go="experience"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></span><span class="lbl">经历</span></button>
+  <button data-go="plan"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg></span><span class="lbl">规划</span></button>
   <button data-go="works"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span><span class="lbl">作品</span></button>
   <button data-go="hobbies"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M16.5 18c1-2 2.5-5 2.5-9a7 7 0 0 0-7-7H6.635a1 1 0 0 0-.768 1.64L7 5l-2.32 5.802a2 2 0 0 0 .95 2.526l2.87 1.456"/></svg></span><span class="lbl">爱好</span></button>
   <button data-go="footprints"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg></span><span class="lbl">足迹</span></button>
@@ -779,20 +831,20 @@ const CFG = {
     {
       title: "AI 公开课 3.0",
       sub: "安克创新 · 从 0 到 1 搭建",
-      desc: "协助搭建公司级 AI 公开课：课程内容设计、课后测试、埋点机制与数据看板，从需求到看板全部跑通。",
+      desc: "交付物：课程大纲、课后测试题库、埋点事件表、一张自动刷新的看板；上线后按完课率与答题正确率持续改课。",
       tags: ["产品设计", "埋点机制", "数据看板"]
     },
     {
       title: "数据分析认证 MOOC × BI 仪表盘",
       cover: IMG.course2,
       sub: "安克创新 · 课程产品",
-      desc: "参与 MOOC 课程设计并支持用户学习路径分析；搭建仪表盘，定义进群转化率、报名完成率、活动参与率等核心指标，实现自动更新。",
+      desc: "交付物：一门认证课程 + 一张 BI 仪表盘；进群转化率、报名完成率、活动参与率的口径由我定义并写成文档，看板每天自动更新。",
       tags: ["指标体系", "BI 可视化", "用户路径"]
     },
     {
       title: "资金流水校验 & 用户分层模型",
       sub: "明日互联网 · 数据分析",
-      desc: "用 Excel / SQL 整合资金流水并做一致性校验，构建用户层级模型，设计异常监控报表，输出分层运营建议。",
+      desc: "交付物：一致性校验脚本、用户分层看板、异常监控报表；分层名单直接交给运营做触达，不用再手工拉表。",
       tags: ["数据治理", "SQL", "用户分层"]
     },
     {
@@ -820,8 +872,8 @@ const CFG = {
   // —— 爱好 ——
   hobbies: [
     { icon: "♟", t: "象棋", d: "喜欢算步，也喜欢认输——棋盘上最诚实的反馈", photos: [], empty: "棋盘就是照片，不用摆拍" },
-    { icon: "📷", t: "摄影", d: "从拍到被拍：给人拍过写真，也把寺庙的塔拍成自己的桌面", photos: [IMG.shooter, IMG.pagoda] },
-    { icon: "⛰", t: "爬山", d: "武功山夜爬到顶，风大得站不稳，但日出值回票价", photos: [IMG.hike2, IMG.hike1] },
+    { icon: "📷", t: "摄影", d: "从拍到被拍：给人拍过写真，也把寺庙的塔拍成自己的桌面", photos: [IMG.shooter] },
+    { icon: "⛰", t: "爬山", d: "武功山夜爬到顶，风大得站不稳，但日出值回票价", photos: [IMG.hike1] },
         { icon: "🎧", t: "音乐", d: "孙燕姿、陶喆的歌，写周报和刷数据时的背景音。小岛自带一段合成的循环音（右上角可关），想听原曲就点下面的歌单", links: [
           { t: "孙燕姿 · 网易云歌手页", u: "https://music.163.com/#/artist?id=9272" },
           { t: "陶喆 · 网易云歌手页", u: "https://music.163.com/#/artist?id=5196" },
@@ -834,7 +886,7 @@ const CFG = {
   footprints: [
     { city: "长沙", note: "本科四年 · 湖南工商大学", tag: "校园 / 实习起步", photos: [] },
     { city: "广州", note: "硕士在读 · 广东外语外贸大学", tag: "现在进行时", photos: [] },
-    { city: "萍乡 · 武功山", note: "夜爬上山，山顶等日出；风很大，照片全是手抖的", tag: "爬山 / 星空", photos: [IMG.hike2, IMG.hike1] },
+    { city: "萍乡 · 武功山", note: "夜爬上山，山顶等日出；风很大，照片全是手抖的", tag: "爬山 / 星空", photos: [IMG.hike2] },
     { city: "南京 · 鸡鸣寺", note: "春天去的，塔是逆光拍的，回来做了手机壁纸", tag: "摄影 / 旅行", photos: [IMG.pagoda] }
   ],
   footprintsTodo: ["更多城市足迹待解锁：在这份 HTML 里搜索 footprints 就能补充。"],
@@ -875,6 +927,8 @@ const sky = new THREE.Mesh(
       void main(){ float h=normalize(vW).y;
         vec3 c = mix(bot, mid, smoothstep(-0.95, -0.12, h));
         c = mix(c, top, smoothstep(0.02, 0.82, h));
+        float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453);
+        c += (n - 0.5) * 0.035;
         gl_FragColor=vec4(c,1.0); }`
   })
 );
@@ -882,7 +936,8 @@ sky.frustumCulled = false;
 scene.add(sky);
 
 /* --- 光 --- */
-scene.add(new THREE.HemisphereLight(0xd6ecff, 0x7f9a6f, 0.42));
+const hemi = new THREE.HemisphereLight(0xd6ecff, 0x7f9a6f, 0.42);
+scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff2dc, 1.05);
 sun.position.set(9, 15, 8);
 sun.castShadow = true;
@@ -1601,6 +1656,71 @@ const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({
 }));
 sunGlow.scale.set(26, 26, 1); sunGlow.position.set(22, 20, 20);
 scene.add(sunGlow);
+/* --- v2.19 夜间粒子层：星空 + 金色浮尘 + 月晕 --- */
+const nightFx = new THREE.Group(); nightFx.visible = false; scene.add(nightFx);
+const NIGHT_STARS = window.innerWidth < 820 ? 900 : 1900;
+const starGeo = new THREE.BufferGeometry();
+const starPos = new Float32Array(NIGHT_STARS * 3), starSize = new Float32Array(NIGHT_STARS);
+for (let i = 0; i < NIGHT_STARS; i++) {
+  const u = Math.random() * Math.PI * 2, v = Math.acos(Math.random() * 0.92 + 0.03);
+  const r = 66 + Math.random() * 44;
+  starPos[i * 3] = Math.sin(v) * Math.cos(u) * r;
+  starPos[i * 3 + 1] = Math.cos(v) * r + 6;
+  starPos[i * 3 + 2] = Math.sin(v) * Math.sin(u) * r;
+  starSize[i] = 0.9 + Math.random() * 2.4;
+}
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+starGeo.setAttribute('aSize', new THREE.BufferAttribute(starSize, 1));
+const starMat = new THREE.PointsMaterial({
+  size: 2.6, color: 0xfff3d6, transparent: true, opacity: .9, depthWrite: false,
+  blending: THREE.AdditiveBlending, sizeAttenuation: true
+});
+nightFx.add(new THREE.Points(starGeo, starMat));
+
+const SPARK_N = window.innerWidth < 820 ? 180 : 460;
+const sparkGeo = new THREE.BufferGeometry();
+const sparkPos = new Float32Array(SPARK_N * 3), sparkPh = new Float32Array(SPARK_N);
+for (let i = 0; i < SPARK_N; i++) {
+  const a = Math.random() * Math.PI * 2, r = 2.2 + Math.random() * 12.5;
+  sparkPos[i * 3] = Math.cos(a) * r;
+  sparkPos[i * 3 + 1] = 0.35 + Math.random() * 6.2;
+  sparkPos[i * 3 + 2] = Math.sin(a) * r;
+  sparkPh[i] = Math.random() * Math.PI * 2;
+}
+sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+sparkGeo.setAttribute('aPhase', new THREE.BufferAttribute(sparkPh, 1));
+const sparkMat = new THREE.PointsMaterial({
+  size: .085, color: 0xffc970, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending
+});
+const sparks = new THREE.Points(sparkGeo, sparkMat);
+nightFx.add(sparks);
+
+const moonTex = makeTex(256, 256, (g, w, h) => {
+  const gr = g.createRadialGradient(128, 128, 6, 128, 128, 126);
+  gr.addColorStop(0, 'rgba(255,248,224,.98)'); gr.addColorStop(.22, 'rgba(255,236,196,.72)');
+  gr.addColorStop(.55, 'rgba(255,208,140,.26)'); gr.addColorStop(1, 'rgba(255,190,110,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 126, 0, 7); g.fill();
+});
+const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: moonTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+moon.scale.set(16, 16, 1); moon.position.set(-30, 26, -34);
+nightFx.add(moon);
+
+const nightRim = new THREE.Mesh(new THREE.TorusGeometry(10.62, 0.05, 8, 160),
+  new THREE.MeshBasicMaterial({ color: 0xffc46a, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false }));
+nightRim.rotation.x = -Math.PI / 2; nightRim.position.y = 0.14; nightFx.add(nightRim);
+const nightRim2 = new THREE.Mesh(new THREE.TorusGeometry(12.1, 0.03, 8, 160),
+  new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: .22, blending: THREE.AdditiveBlending, depthWrite: false }));
+nightRim2.rotation.x = -Math.PI / 2; nightRim2.position.y = 0.1; nightFx.add(nightRim2);
+
+function updateNightFx(t) {
+  if (!nightFx.visible) return;
+  nightFx.rotation.y = t * 0.006;
+  sparkMat.opacity = 0.55 + 0.3 * Math.sin(t * 1.15);
+  moon.position.y = 26 + Math.sin(t * 0.5) * 0.5;
+  moon.material.opacity = 0.85 + 0.1 * Math.sin(t * 0.8);
+  nightRim.material.opacity = 0.42 + 0.14 * Math.sin(t * 0.9);
+}
+
 
 /* --- 足迹：照片墙 --- */
 const wall = new THREE.Group();
@@ -1990,6 +2110,52 @@ duckPos.x *= SPREAD; duckPos.z *= SPREAD;
 duck.position.x = duckPos.x; duck.position.z = duckPos.z;
 pondC.x *= SPREAD; pondC.y *= SPREAD;
 
+
+/* --- v2.19 未来规划展台（借 PPT p23 三联卡片 + 竖排时间线） --- */
+const planTex = makeTex(820, 440, (g, w, h) => {
+  g.fillStyle = '#fbf4e6'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#d9c39a'; g.lineWidth = 3; g.strokeRect(9, 9, w - 18, h - 18);
+  g.fillStyle = '#8a6a3a'; g.font = '600 20px "PingFang SC",sans-serif';
+  g.fillText('ROADMAP · 2026 — 2029', 42, 52);
+  g.fillStyle = '#1b2735'; g.font = '600 30px "Songti SC",serif';
+  g.fillText('未来规划', 42, 96);
+  const cols = [
+    ['01', '扎根式学习', ['每周读前沿论文', '考雅思 / 软考高级']],
+    ['02', '实践创真知', ['大挑 · 学科竞赛', '岗位实习落地']],
+    ['03', '可持续发展', ['强健体魄', '志愿与长期主义']]
+  ];
+  const cw = 232, x0 = 42, y0 = 128;
+  cols.forEach((c, i) => {
+    const x = x0 + i * (cw + 20);
+    g.strokeStyle = '#d9c39a'; g.lineWidth = 1.4;
+    g.beginPath(); g.roundRect ? g.roundRect(x, y0, cw, 236, 14) : g.rect(x, y0, cw, 236); g.stroke();
+    g.fillStyle = '#b08a4a'; g.font = '600 17px "PingFang SC",sans-serif';
+    g.fillText(c[0], x + 16, y0 + 30);
+    g.fillStyle = '#1b2735'; g.font = '600 23px "Songti SC",serif';
+    g.fillText(c[1], x + 16, y0 + 70);
+    g.fillStyle = '#5a6878'; g.font = '18px "PingFang SC",sans-serif';
+    c[2].forEach((t, k) => g.fillText(t, x + 16, y0 + 108 + k * 32));
+  });
+  // 竖排时间线
+  g.strokeStyle = '#c9a66b'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(782, 130); g.lineTo(782, 400); g.stroke();
+  [150, 226, 302, 378].forEach((yy, k) => {
+    g.fillStyle = k === 3 ? '#8fae94' : '#c9a66b';
+    g.beginPath(); g.arc(782, yy, 7, 0, 7); g.fill();
+  });
+});
+const planStand = new THREE.Group();
+planStand.position.set(-5.75, 0, 4.5); planStand.rotation.y = 0.1;
+world.add(planStand);
+cyl(1.05, 1.16, 0.18, 30, M(0xe7dcc7), 0, 0.09, 0, planStand);
+box(0.07, 0.98, 0.07, M(0xb08a4a), -0.82, 0.64, 0, planStand);
+box(0.07, 0.98, 0.07, M(0xb08a4a), 0.82, 0.64, 0, planStand);
+const planPanel = box(2.42, 1.32, 0.08, M(0xfdf6ea), 0, 1.14, 0, planStand);
+const planFace = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.23),
+  new THREE.MeshStandardMaterial({ map: planTex, roughness: .9, side: THREE.DoubleSide }));
+planFace.position.set(0, 1.14, 0.046); planStand.add(planFace);
+register('plan', planStand, '未来规划', 2.25, 1.15, { theta: -0.62, phi: 1.02, r: 8.6, ty: 1.4 });
+
 register('about', hut, '关于我', 3.9, 2.6, { theta: 0.08, phi: 0.98, r: 13.0, ty: 2.0 });
 register('experience', shelf, '经历', 2.5, 1.4, { theta: 0.8, phi: 1.02, r: 8.8, ty: 1.35 });
 register('works', board, '作品', 2.6, 1.5, { theta: 1.3, phi: 1.02, r: 9.4, ty: 1.4 });
@@ -2270,7 +2436,8 @@ let opened = null;
 
 const META = {
   about: { en: 'ABOUT', title: '关于我', sub: '一个想站在技术、业务与用户之间的数据产品人。', foot: '潘佳丽 · 数据产品经理 · 2027 届' },
-  experience: { en: 'EXPERIENCE', title: '经历', sub: '四段实习、六段学生工作，把「做事」的方式跑通。', foot: '四段实习 + 六段学生工作 + 15 项荣誉' },
+  experience: { en: 'EXPERIENCE', title: '经历', sub: '四段实习、七段学生工作，把「做事」的方式跑通。', foot: '' },
+  plan: { en: 'ROADMAP', title: '未来规划', sub: '研究生这两年，把学习、实践和身体同时推进。', foot: '计划来自职业规划大赛材料 · 每学期复盘一次' },
   works: { en: 'WORKS', title: '作品', sub: '挑了几件能证明能力的事，按「问题—动作—结果」写。', foot: '全部内容来自本人作品与项目' },
   hobbies: { en: 'HOBBIES', title: '爱好', sub: '功利之外的那一半，也构成了我。', foot: '' },
   footprints: { en: 'FOOTPRINTS', title: '足迹', sub: '一张立体的旅游照片墙，照片都是自己拍的。', foot: '' },
@@ -2284,12 +2451,12 @@ function openPanelNow(id, focus) {
   panel.classList.toggle('chat', id === 'ai');
   panel.classList.toggle('hud', id === 'ai');
   pEyebrow.textContent = meta.en;
-  const ORDER = ['about', 'experience', 'works', 'hobbies', 'footprints', 'contact', 'ai', 'duck'];
+  const ORDER = ['about', 'experience', 'plan', 'works', 'hobbies', 'footprints', 'contact', 'ai', 'duck'];
   const oi = ORDER.indexOf(id) + 1;
   const pIdx = document.getElementById('pIdx'), pBar = document.getElementById('pBar');
-  pIdx.textContent = String(oi).padStart(2, '0') + ' / 08';
+  pIdx.textContent = String(oi).padStart(2, '0') + ' / ' + String(ORDER.length).padStart(2, '0');
   pBar.style.width = '0%';
-  requestAnimationFrame(() => { pBar.style.width = (oi / 8 * 100).toFixed(1) + '%'; });
+  requestAnimationFrame(() => { pBar.style.width = (oi / ORDER.length * 100).toFixed(1) + '%'; });
   const hp = hotspots.find(x => x.id === id);
   if (hp) {
     pulseAt(hp.root.position.x, hp.root.position.z);
@@ -2392,7 +2559,7 @@ const RENDER = {
     pBody.innerHTML = `
       <div class="tabs">
         <button class="on" data-tab="intern">实习 · 4</button>
-        <button data-tab="school">学生工作 · 6</button>
+        <button data-tab="school">学生工作 · 7</button>
         <button data-tab="honor">荣誉 · 15+</button>
       </div>
       <div class="tabpane on g2" id="tab-intern">
@@ -2405,14 +2572,14 @@ const RENDER = {
       </div>
       <div class="tabpane g2" id="tab-school">
         <div class="card wide">
-          <h3>六段学生工作，练的是「把人凑到一起」</h3>
+          <h3>七段学生工作，练的是「把人凑到一起」</h3>
           <p>从班级到校自管会，再到市级志愿者组织，做过执行也做过统筹。</p>
         </div>
         ${CFG.studentWork.map(s => `<div class="card"><h3>${s.org}</h3><div class="meta">${s.role}</div></div>`).join('')}
       </div>
       <div class="tabpane" id="tab-honor">
         <div class="strip" style="margin-top:2px">
-          <figure><img class="zoom" src="${IMG.cert}" alt="国赛一等奖证书" loading="lazy"><figcaption>数据要素素质大赛 · 国赛一等奖</figcaption></figure>
+          <figure><img class="zoom" src="${IMG.cert}" alt="国赛一等奖证书" loading="lazy"><figcaption>获奖证书原件 · 点开可放大</figcaption></figure>
           <figure><img class="zoom" src="${IMG.honors}" alt="荣誉墙" loading="lazy"><figcaption>15+ 项荣誉 · 证书墙</figcaption></figure>
         </div>
         <div class="sec-title">证书原件</div>
@@ -2423,7 +2590,6 @@ const RENDER = {
           <figure><img class="zoom" src="${IMG.certNcre}" alt="计算机二级证书" loading="lazy"><figcaption>全国计算机等级考试 二级 · MS Office 高级应用 2024.03</figcaption></figure>
           <figure><img class="zoom" src="${IMG.certCet6}" alt="CET-6 成绩报告单" loading="lazy"><figcaption>CET-6 · 474 分 · 口语良好 2024.06</figcaption></figure>
           <figure><img class="zoom" src="${IMG.certCamp}" alt="训练营结业证书" loading="lazy"><figcaption>数智化人才技术训练营（高级）· 结业</figcaption></figure>
-          <figure><img class="zoom" src="${IMG.certAward}" alt="数据要素大赛获奖证书" loading="lazy"><figcaption>数据要素素质大赛 · 国赛一等奖</figcaption></figure>
         </div>
         <div class="dashed">证书上的身份证号已做马赛克处理。</div>
         <div class="cardgrid">
@@ -2440,7 +2606,6 @@ const RENDER = {
             <div class="tagline">${h.extra.tags.map(t => `<span class="chip">${t}</span>`).join('')}</div>
           </div>` : ''}`).join('')}
         </div>
-        <div class="dashed">个人累计获奖 15 项余，其中省级及以上荣誉 7 项。</div>
       </div>
     `;
     pBody.querySelectorAll('.tabs button').forEach(b => {
@@ -2453,6 +2618,45 @@ const RENDER = {
         pBody.scrollTop = 0;
       };
     });
+  },
+
+  plan() {
+    pBody.innerHTML = `
+      <div class="plan3">
+        <div class="pcard">
+          <span class="pno">01</span>
+          <h4>扎根式学习</h4>
+          <p>每周读一篇前沿论文（AI、运筹、人机交互不限），做一页笔记；把理论补厚，再谈判断。</p>
+          <em>Learning</em>
+        </div>
+        <div class="pcard">
+          <span class="pno">02</span>
+          <h4>实践创真知</h4>
+          <p>参加大挑、学科竞赛与社会实践；抓住一段能长期投入的岗位实习，把作品落成可交付的东西。</p>
+          <em>Practice</em>
+        </div>
+        <div class="pcard">
+          <span class="pno">03</span>
+          <h4>可持续发展</h4>
+          <p>强健体魄，保持高精力状态；志愿和长跑都留在生活里，不因为忙就全砍掉。</p>
+          <em>Balance</em>
+        </div>
+      </div>
+      <div class="sec-title">未来一学年 · 时间线</div>
+      <div class="vtl">
+        <div class="row"><b>每周阅读</b><span class="st">进行中</span>
+          <p>AI、运筹方向的最新文章，每周至少一篇，攒成自己的判断清单。</p></div>
+        <div class="row"><b>备考雅思 / 软考高级</b><span class="st">进行中</span>
+          <p>目标是一口流利英语 + 一张高级证书，给数据产品这条路加一层硬底子。</p></div>
+        <div class="row"><b>参加大挑，进校赛</b><span class="st">进行中</span>
+          <p>产出社会实践调查报告，把课题做成可展示的成果。</p></div>
+        <div class="row"><b>广马志愿者</b><span class="st">计划</span>
+          <p>积累大型赛事的管理经验——人多、流程长，正好练统筹。</p></div>
+        <div class="row done"><b>学校 AI 应用培训</b><span class="st">已完成</span>
+          <p>把 AI 工具真正用到课程设计和实习里，而不是停在收藏夹。</p></div>
+      </div>
+      <div class="plan-note">计划按学期复盘一次；方向调整会同步到「经历」与「作品」里。</div>
+    `;
   },
 
   works() {
@@ -2471,7 +2675,6 @@ const RENDER = {
       <div class="sec-title">物料 / 过程</div>
       <div class="strip">
         <figure><img class="zoom" src="${IMG.course1}" alt="数据分析课程封面" loading="lazy"><figcaption>数据分析课程封面 · 从 0 到 1</figcaption></figure>
-        <figure><img class="zoom" src="${IMG.honors}" alt="荣誉墙" loading="lazy"><figcaption>15+ 项荣誉证书一览</figcaption></figure>
       </div>
       <div class="sec-title">Skills</div>
       <div class="chips">${CFG.skills.map(s => `<span class="chip blue">${s}</span>`).join('')}</div>
@@ -2563,7 +2766,7 @@ const RENDER = {
         </div>
       </div>
       <div class="sec-title">To Recruiters</div>
-      <div class="card"><p style="margin-top:0">一句话简历：<br /><strong>4 段实习（安克创新 AI 数据 / 明日互联网数据分析 / 聚簇云数据）、2 项已授权国家发明专利、数据素养大赛国家一等奖；目标岗位：数据产品经理。</strong></p></div>
+      <div class="card"><p style="margin-top:0">一句话简历：<br /><strong>数据产品方向，做过课程、看板、报表，也做过 Agent 与数据治理；擅长把模糊需求拆成能上线的东西。</strong></p></div>
     `;
     pBody.querySelectorAll('.copy').forEach(b => {
       b.onclick = async () => {
@@ -2977,7 +3180,7 @@ pondGlow.position.set(pondC.x, 1.2, pondC.y + 1.0); world.add(pondGlow);
 const MOODS = [
   { key: 'day', label: '☀', sun: 1.05, color: 0xfff2dc, fill: 0.18 },
   { key: 'dusk', label: '🌇', sun: 0.62, color: 0xffb183, fill: 0.1 },
-  { key: 'night', label: '🌙', sun: 0.4, color: 0xa8c0ff, fill: 0.12 }
+  { key: 'night', label: '🌙', sun: 0.15, color: 0xa8c0ff, fill: 0.06 }
 ];
 let moodIndex = 0;
 const moodBtn = document.getElementById('moodBtn');
@@ -2989,8 +3192,8 @@ function applyMood(i) {
   if (m.key === 'night') document.body.classList.add('mood-night');
   const u = sky.material.uniforms;
   if (m.key === 'night') {
-    u.top.value.setHex(0x2a1a4d); u.mid.value.setHex(0x5b2a6e); u.bot.value.setHex(0x3a1f3f);
-    if (scene.fog) scene.fog.color.setHex(0x2b1c3e);
+    u.top.value.setHex(0x050a18); u.mid.value.setHex(0x0e1a34); u.bot.value.setHex(0x1d1830);
+    if (scene.fog) scene.fog.color.setHex(0x101a2c);
   } else if (m.key === 'dusk') {
     u.top.value.setHex(0x6f7fd0); u.mid.value.setHex(0xffb98a); u.bot.value.setHex(0xffd9b0);
     if (scene.fog) scene.fog.color.setHex(0xffd9b0);
@@ -2999,10 +3202,14 @@ function applyMood(i) {
     if (scene.fog) scene.fog.color.setHex(0xe8f3ff);
   }
   sun.intensity = m.sun; sun.color.setHex(m.color); fill.intensity = m.fill;
+  if (hemi) hemi.intensity = m.key === 'night' ? 0.05 : (m.key === 'dusk' ? 0.3 : 0.42);
+  if (m.key === 'night') { fill.color.setHex(0x88a8ff); fill.intensity = 0.06; } else { fill.color.setHex(0xcfe0ff); }
   nightWarm.intensity = m.key === 'day' ? 0 : (m.key === 'dusk' ? 0.5 : 1.15);
   pondGlow.intensity = m.key === 'day' ? 0 : (m.key === 'dusk' ? 0.2 : 0.45);
   lampLight.intensity = m.key === 'day' ? 0.9 : (m.key === 'dusk' ? 1.5 : 2.0);
   stringLight.intensity = m.key === 'day' ? 0.55 : (m.key === 'dusk' ? 0.9 : 1.25);
+  if (typeof nightFx !== 'undefined') nightFx.visible = (m.key === 'night');
+  if (typeof clouds !== 'undefined') clouds.forEach(c => { c.g.visible = (m.key !== 'night'); });
   moodBtn.textContent = m.label;
 }
 if (moodBtn) moodBtn.onclick = () => applyMood(moodIndex + 1);
@@ -3318,6 +3525,7 @@ function animate() {
   const du = t * 0.12;
   dust.position.y = Math.sin(du) * 0.22;
   sunGlow.material.opacity = 0.78 + Math.sin(t * 0.6) * 0.08;
+  updateNightFx(t);
   // 棋子被点击后的轻微跳动
   for (let i = nudging.length - 1; i >= 0; i--) {
     const n = nudging[i]; n.t += dt;
@@ -3425,16 +3633,16 @@ const showCandies = [];
 
 /* --- 12 Synthwave：夜间霓虹网格地面 --- */
 const neonTex = makeTex(512, 512, (g, w, h) => {
-  g.fillStyle = '#120a24'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = 'rgba(255,64,160,.85)'; g.lineWidth = 3;
+  g.fillStyle = '#0b0f1c'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(255,196,106,.55)'; g.lineWidth = 2;
   for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(0, i * h / 8); g.lineTo(w, i * h / 8); g.stroke(); }
-  g.strokeStyle = 'rgba(64,220,255,.7)';
+  g.strokeStyle = 'rgba(255,214,160,.34)';
   for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * w / 8, 0); g.lineTo(i * w / 8, h); g.stroke(); }
 });
-const neonLight = new THREE.PointLight(0xff3fa4, 0, 18, 2);
+const neonLight = new THREE.PointLight(0xffb15c, 0, 18, 2);
 neonLight.position.set(0, 2.2, 0); scene.add(neonLight);
 const neonGrid = new THREE.Mesh(
-  new THREE.PlaneGeometry(30, 30),
+  new THREE.PlaneGeometry(26, 26),
   new THREE.MeshBasicMaterial({ map: neonTex, transparent: true, opacity: 0, depthWrite: false })
 );
 neonGrid.rotation.x = -Math.PI / 2; neonGrid.position.y = -0.55;
@@ -3467,12 +3675,12 @@ function updateDeco(t, dt) {
   // 霓虹网格：只在夜间出现
   const wantNeon = (moodIndex === 2) ? 1 : 0;
   if (wantNeon) {
-    neonGrid.material.opacity += (0.55 - neonGrid.material.opacity) * Math.min(1, dt * 3);
+    neonGrid.material.opacity += (0.2 - neonGrid.material.opacity) * Math.min(1, dt * 3);
   } else {
     neonGrid.material.opacity = 0;
   }
   neonGrid.visible = neonGrid.material.opacity > 0.03;
-  neonLight.intensity = neonGrid.material.opacity * 0.9;
+  neonLight.intensity = neonGrid.material.opacity * 0.55;
   if (neonGrid.visible) neonGrid.position.y = -0.55 + Math.sin(t * 0.6) * 0.05;
   // 黏土定格：一秒 12 次微抖
   if (clayOn && t - clayLast > 1 / 12) {
@@ -3873,6 +4081,7 @@ function hideDuckAsk() {
   if (el) el.classList.remove('on');
 }
 function showDuckAsk() {
+  if (document.body.classList.contains('panel-open') || document.body.classList.contains('riding')) return;
   if (riding || document.body.classList.contains('panel-open')) return;
   const el = document.getElementById('duckAsk');
   if (!el) return;
