@@ -533,6 +533,50 @@ body.clay-on #brandName{letter-spacing:.06em}
   .strip.single{grid-template-columns:minmax(0,100%)}
   .cover img{max-height:46vh}
 }
+
+/* v2.18 桌面端整体再放大一档 */
+@media (min-width:821px){
+  .panel{width:clamp(700px,74vw,1720px)}
+  .panel-head h2{font-size:46px}
+  .panel-head p{font-size:27px}
+  .panel-head .eyebrow{font-size:16px}
+  .card h3{font-size:32px}
+  .card .meta{font-size:20px}
+  .card p{font-size:29px;line-height:1.68}
+  .card li{font-size:28px;line-height:1.66}
+  .quote{font-size:28px}
+  .chip{font-size:20px}
+  .sec-title{font-size:19px}
+  .tabs button{font-size:28px}
+  .foot-note{font-size:18px}
+  .about-hero .who{font-size:25px}
+  .badge{font-size:17px}
+  .stat b{font-size:30px}
+  .stat span{font-size:17px}
+  .strip figcaption{font-size:20px}
+  .hobby b,.hobby-card b,.foot .txt b,.contact-row .k{font-size:25px}
+  .hobby span,.hobby-card span,.foot .txt div{font-size:20.5px}
+  .photo-slot{font-size:17px}
+  .contact-row .v{font-size:21px}
+  .copy{font-size:17px}
+  .qr-wrap .qr-txt p{font-size:23px}
+  .qr-url{font-size:19px}
+  .dashed{font-size:19px}
+  .song{font-size:17px}
+  .music-hint{font-size:16px}
+  .play-btn{font-size:18px}
+  .xq-bar{font-size:18px}
+  .brand h1{font-size:38px}
+  .brand-sub{font-size:19.5px}
+  .brand .en{font-size:15px}
+  .pill{font-size:18px}
+  .dock button{font-size:19px;padding:11px 18px}
+  .tag{font-size:20px;padding:10px 19px}
+  #ride{font-size:19px}
+  #ride button{font-size:15px}
+  .hud-meta{font-size:14px}
+  body.panel-open .brand-sub .edu{display:none}
+}
 </style>
 </head>
 <body>
@@ -556,10 +600,9 @@ body.clay-on #brandName{letter-spacing:.06em}
 
 <div class="hud hud-meta">
   <span>LOCAL <b id="metaClock">--:--</b></span>
-  <span>V2.17 · 单文件 3D 作品集</span>
+  <span>V2.18 · 单文件 3D 作品集</span>
 </div>
 
-<div class="hud hint">拖拽旋转 · 滚轮缩放 · 点击小岛上的物件进入模块</div>
 
 <div id="moodLayer"></div>
 <div id="stars"></div>
@@ -2115,6 +2158,7 @@ function pick(e) {
   if (!p) return;
   if (p.isKey) { playNote(p.note); pressKeyMesh(p.key); return; }
   if (p.isChess) { playClack(); nudge(p.piece); openPanel('hobbies', true); return; }
+  sfxTap();
   if (p.module === 'duck') { startRide(); return; }
   openPanel(p.module, true);
 }
@@ -2138,6 +2182,21 @@ function tone(freq, dur = 0.2, type = 'sine', vol = 0.1) {
 }
 function playNote(f) { tone(f, 0.26, 'triangle', 0.11); }
 function playClack() { tone(760, 0.07, 'square', 0.07); setTimeout(() => tone(380, 0.09, 'triangle', 0.05), 40); }
+/* 交互音效：热点 / 翻页 / 骑鸭起步 */
+function sfxTap() {
+  const ctx = ac(); if (!ctx) return;
+  tone(760, 0.09, 'sine', 0.055);
+  setTimeout(() => tone(1180, 0.07, 'sine', 0.03), 42);
+}
+function sfxPage() {
+  tone(620, 0.07, 'triangle', 0.05);
+  setTimeout(() => tone(930, 0.07, 'triangle', 0.045), 70);
+  setTimeout(() => tone(1240, 0.09, 'triangle', 0.03), 140);
+}
+function sfxRideGo() {
+  [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.2, 'triangle', 0.05), i * 95));
+  setTimeout(() => tone(392, 0.35, 'sine', 0.035), 380);
+}
 // 音乐：浏览器合成的 4 小节循环（不是原曲，只当氛围音）
 const MUSIC_BARS = [[261.6, 329.6, 392, 329.6], [220, 261.6, 329.6, 261.6], [174.6, 261.6, 349.2, 261.6], [196, 246.9, 392, 246.9]];
 let musicTimer = null, musicIdx = 0;
@@ -2212,11 +2271,11 @@ let opened = null;
 const META = {
   about: { en: 'ABOUT', title: '关于我', sub: '一个想站在技术、业务与用户之间的数据产品人。', foot: '潘佳丽 · 数据产品经理 · 2027 届' },
   experience: { en: 'EXPERIENCE', title: '经历', sub: '四段实习、六段学生工作，把「做事」的方式跑通。', foot: '四段实习 + 六段学生工作 + 15 项荣誉' },
-  works: { en: 'WORKS', title: '作品', sub: '挑了几件能证明能力的事，按「问题—动作—结果」写。图片可点开看大图。', foot: '全部内容来自本人作品与项目，可面谈展开' },
-  hobbies: { en: 'HOBBIES', title: '爱好', sub: '功利之外的那一半，也构成了我。', foot: '小岛上的象棋桌、三脚架和小山都能点' },
-  footprints: { en: 'FOOTPRINTS', title: '足迹', sub: '一张立体的旅游照片墙，照片都是自己拍的。', foot: '可继续补充城市卡片' },
+  works: { en: 'WORKS', title: '作品', sub: '挑了几件能证明能力的事，按「问题—动作—结果」写。', foot: '全部内容来自本人作品与项目' },
+  hobbies: { en: 'HOBBIES', title: '爱好', sub: '功利之外的那一半，也构成了我。', foot: '' },
+  footprints: { en: 'FOOTPRINTS', title: '足迹', sub: '一张立体的旅游照片墙，照片都是自己拍的。', foot: '' },
   contact: { en: 'CONTACT', title: '联系方式', sub: '随时欢迎聊产品、聊数据、聊 AI。', foot: '邮件 / 电话 / 微信同手机号' },
-  ai: { en: 'AI CLONE', title: 'AI 分身', sub: '基于我的简历知识库回答，问什么都可以试试。', foot: '本地知识库演示 · 不联网、不收集信息' }
+  ai: { en: 'AI CLONE', title: 'AI 分身', sub: '基于我的简历知识库回答，问什么都可以试试。', foot: '' }
 };
 
 function openPanelNow(id, focus) {
@@ -2366,7 +2425,7 @@ const RENDER = {
           <figure><img class="zoom" src="${IMG.certCamp}" alt="训练营结业证书" loading="lazy"><figcaption>数智化人才技术训练营（高级）· 结业</figcaption></figure>
           <figure><img class="zoom" src="${IMG.certAward}" alt="数据要素大赛获奖证书" loading="lazy"><figcaption>数据要素素质大赛 · 国赛一等奖</figcaption></figure>
         </div>
-        <div class="dashed">证书上的身份证号中段做了马赛克，公开页面不露完整证件号；CET-4（504 分）也留着，需要的话可以一起放上来。</div>
+        <div class="dashed">证书上的身份证号已做马赛克处理。</div>
         <div class="cardgrid">
         ${CFG.honors.map(h => `
           <div class="card">
@@ -2386,6 +2445,7 @@ const RENDER = {
     `;
     pBody.querySelectorAll('.tabs button').forEach(b => {
       b.onclick = () => {
+        sfxPage();
         pBody.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on'));
         b.classList.add('on');
         pBody.querySelectorAll('.tabpane').forEach(x => x.classList.remove('on'));
@@ -2758,7 +2818,7 @@ document.addEventListener('click', e => {
 canvas.addEventListener('pointerdown', () => { });
 
 document.querySelectorAll('#dock button').forEach(b => {
-  b.onclick = () => { if (b.dataset.go === 'duck') startRide(); else openPanel(b.dataset.go); };
+  b.onclick = () => { sfxTap(); if (b.dataset.go === 'duck') startRide(); else openPanel(b.dataset.go); };
 });
 document.getElementById('btnReset').onclick = () => {
   closePanel();
@@ -2881,6 +2941,7 @@ function rideTarget(i) {
 }
 function startRide() {
   hideDuckAsk();
+  sfxRideGo();
   riding = true; rideI = 0; ridePhase = 'move'; rideT = 0;
   rideFrom.set(duck.position.x, duck.position.y, duck.position.z);
   rideTo.copy(rideTarget(0));
@@ -3030,9 +3091,8 @@ function updateCamera(dt) {
       if (rideScrollMax > 1 && !rideUserScroll && paneT > st0) {
         pBody.scrollTop = rideScrollMax * easeIO(Math.min(1, (paneT - st0) / rideScrollDur));
       }
-      tail = rideUserScroll ? '慢慢看，看完再走' :
-        (paneT < st0 ? '先看这一段' : (paneT < st0 + rideScrollDur ? '自动往下翻' : '这一页看完了'));
-      setRideText(`第 ${rideI + 1} / ${RIDE_STOPS.length} 站 · ${st.n}${pageTag} · ${tail}`);
+      tail = '';
+      setRideText(`第 ${rideI + 1} / ${RIDE_STOPS.length} 站 · ${st.n}${pageTag}`);
       if (rideT >= rideDwell) {
         pBody.scrollTop = 0;
         rideTabs = [];
