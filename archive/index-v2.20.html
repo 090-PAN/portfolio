@@ -631,8 +631,7 @@ body.mood-night .mail-card input,body.mood-night .mail-card textarea{background:
 
 /* ================= V2.20 · 粒子开场 ================= */
 #introFlash{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;
-  background:radial-gradient(closest-side at 50% 56%, rgba(255,226,170,.95), rgba(255,184,92,.42) 38%, rgba(255,160,60,0) 70%);
-  mix-blend-mode:screen}
+  background:radial-gradient(closest-side at 50% 56%, rgba(255,255,255,.98), rgba(255,236,206,.82) 42%, rgba(255,214,150,0) 74%)}
 #introSkip{position:fixed;inset:0;z-index:56;cursor:pointer;background:transparent}
 #introHint{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:57;
   font-size:15px;letter-spacing:2px;color:rgba(255,255,255,.55);pointer-events:none;
@@ -3703,7 +3702,8 @@ function buildIntroCloud() {
   });
   const pos = [], tar = [], col = [], size = [], seed = [];
   const gold = new THREE.Color(0xffb04a), goldHi = new THREE.Color(0xffe2a8);
-  const cool = new THREE.Color(0x2f9fd6), coolHi = new THREE.Color(0x9fe6ff);
+  const cool = new THREE.Color(0x24e2ff), coolHi = new THREE.Color(0xb8f6ff);
+  const vio = new THREE.Color(0x9a5cff), vioHi = new THREE.Color(0xe4ccff);
   const w = list.map(e => Math.max(5, Math.pow(Math.sqrt(e.tri) * 2.2, 1.35)));
   const sum = w.reduce((a, b) => a + b, 0);
   const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), P = new THREE.Vector3();
@@ -3728,10 +3728,13 @@ function buildIntroCloud() {
       P.applyMatrix4(o.matrixWorld);
       tar.push(P.x, P.y, P.z);
       const ang = Math.random() * Math.PI * 2;
-      const rr = 26 + Math.random() * 26;
-      pos.push(Math.cos(ang) * rr, 4 + Math.random() * 26, Math.sin(ang) * rr);
-      const c = nature ? cool.clone().lerp(coolHi, Math.random() * 0.5)
-                       : gold.clone().lerp(goldHi, Math.random() * 0.75);
+      const rr = 5 + Math.random() * 13;
+      pos.push(Math.cos(ang) * rr, 0.5 + Math.random() * 13, Math.sin(ang) * rr);
+      const vr = Math.random();
+      const c = nature
+        ? (vr < 0.45 ? vio.clone().lerp(vioHi, Math.random() * 0.55)
+                     : cool.clone().lerp(coolHi, Math.random() * 0.55))
+        : gold.clone().lerp(goldHi, Math.random() * 0.75);
       col.push(c.r, c.g, c.b);
       size.push(0.7 + Math.random() * 1.2);
       seed.push(Math.random());
@@ -3775,12 +3778,16 @@ function buildIntroCloud() {
         gl_FragColor = vec4(vC * a * 1.15, a);
       }`
   });
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0x66e8ff, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.975, 1.0, 200, 1), ringMat);
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.5; ring.visible = false;
+  scene.add(ring);
   const cloud = new THREE.Points(geo, mat);
   cloud.frustumCulled = false;
   scene.add(cloud);
-  return { cloud, geo, uni };
+  return { cloud, geo, uni, ring, ringMat };
 }
-function startIntro() {
+function startIntro(prewarm) {
   if (OPENING.on || OPENING.done) return;
   try { INTRO.on = false; } catch (e) {}
   OPENING.on = true;
@@ -3790,12 +3797,15 @@ function startIntro() {
   try { OPENING.fx = buildIntroCloud(); } catch (e) { finishIntro(); return; }
   OPENING.cloud = OPENING.fx.cloud;
   OPENING.geo = OPENING.fx.geo;
+  OPENING.ring = OPENING.fx.ring;
+  OPENING.ringMat = OPENING.fx.ringMat;
   world.visible = false; dust.visible = false; sunGlow.visible = false;
   try { sky.visible = false; } catch (e) {}
   try { clouds.forEach(c => { c.g.visible = false; }); } catch (e) {}
   OPENING.bgOld = scene.background; scene.background = new THREE.Color(0x05081a);
   OPENING.baseR = window.innerWidth < 820 ? 42 : 29.2;
   OPENING.t = 0;
+  OPENING.live = !prewarm;
 }
 function finishIntro() {
   OPENING.on = false; OPENING.done = true;
@@ -3804,6 +3814,7 @@ function finishIntro() {
   try { clouds.forEach(c => { c.g.visible = (moodIndex !== 2); }); } catch (e) {}
   scene.background = OPENING.bgOld || null;
   if (OPENING.cloud) { scene.remove(OPENING.cloud); OPENING.cloud.geometry.dispose(); OPENING.cloud.material.dispose(); OPENING.cloud = null; OPENING.geo = null; }
+  if (OPENING.ring) { OPENING.ring.visible = false; scene.remove(OPENING.ring); OPENING.ring.geometry.dispose(); OPENING.ringMat.dispose(); OPENING.ring = null; OPENING.ringMat = null; }
   document.body.classList.remove('intro-on');
   const hint = document.getElementById('introHint');
   if (hint) hint.classList.remove('on');
@@ -3814,10 +3825,19 @@ function finishIntro() {
 }
 function updateIntro(dt) {
   if (!OPENING.on) return;
+  if (!OPENING.live) return;
   OPENING.t += dt;
   const uT = Math.min(1, OPENING.t / OPENING.dur);
+  if (!OPENING.live) { OPENING.fx.uni.uT.value = 0; return; }
+  if (OPENING.ring && uT > 0.66) {
+    const rk = Math.min(1, (uT - 0.66) / 0.34);
+    OPENING.ring.visible = true;
+    OPENING.ring.scale.setScalar(5.8 + rk * 6.4);
+    OPENING.ringMat.opacity = 0.95 * Math.sin(Math.PI * rk);
+    if (rk >= 1) OPENING.ring.visible = false;
+  }
   OPENING.fx.uni.uT.value = uT;
-  want.r = (OPENING.baseR + 10) - 10 * (1 - Math.pow(1 - uT, 2));
+  want.r = (OPENING.baseR + 12) - 12 * (1 - Math.pow(1 - uT, 2));
   want.phi = 0.95 - 0.13 * (1 - uT);
   if (uT >= 1) {
     const c = Math.min(1, (OPENING.t - OPENING.dur) / OPENING.cond);
@@ -3846,6 +3866,7 @@ if (_introSkipEl) {
   });
 }
 window.__OPENING = OPENING;
+try { if (!REDUCE) startIntro(true); } catch (e) {}
 
 function updateDeco(t, dt) {
   // 展台：金环旋转、奖牌自转、糖果轻浮
@@ -4254,7 +4275,7 @@ camera.position.set(14, 11, 16);
 animate();
 setTimeout(() => {
   document.getElementById('loader').classList.add('hide');
-  setTimeout(startIntro, 260);
+  setTimeout(() => { if (!OPENING.on) startIntro(); else OPENING.live = true; }, 260);
 }, 500);
 
 /* --- v2.15 小鸭迎宾 --- */
