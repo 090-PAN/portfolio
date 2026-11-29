@@ -3743,11 +3743,11 @@ function buildIntroCloud() {
   geo.setAttribute('aColor', new THREE.Float32BufferAttribute(col, 3));
   geo.setAttribute('aSize', new THREE.Float32BufferAttribute(size, 1));
   geo.setAttribute('aSeed', new THREE.Float32BufferAttribute(seed, 1));
-  const uni = { uT: { value: 0 }, uPixel: { value: Math.min(window.devicePixelRatio || 1, 2) }, uAlpha: { value: 1 } };
+  const uni = { uT: { value: 0 }, uPixel: { value: Math.min(window.devicePixelRatio || 1, 2) }, uAlpha: { value: 1 }, uScale: { value: window.innerWidth < 820 ? 0.6 : 1 } };
   const mat = new THREE.ShaderMaterial({
     uniforms: uni, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
     vertexShader: `
-      uniform float uT, uPixel, uAlpha;
+      uniform float uT, uPixel, uAlpha, uScale;
       attribute vec3 aTarget, aColor;
       attribute float aSize, aSeed;
       varying vec3 vC; varying float vA;
@@ -3761,7 +3761,7 @@ function buildIntroCloud() {
         p.y += sin(k * 3.1416) * (0.4 + aSeed * 3.2) * (1.0 - k);
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = aSize * uPixel * (95.0 / max(1.0, -mv.z));
+        gl_PointSize = aSize * uPixel * uScale * (95.0 / max(1.0, -mv.z));
         vC = aColor;
         vA = uAlpha * (0.35 + 0.65 * pow(abs(sin(aSeed * 9.4 + uT * 4.2)), 1.5));
       }`,
@@ -3792,6 +3792,7 @@ function startIntro() {
   OPENING.geo = OPENING.fx.geo;
   world.visible = false; dust.visible = false; sunGlow.visible = false;
   try { sky.visible = false; } catch (e) {}
+  try { clouds.forEach(c => { c.g.visible = false; }); } catch (e) {}
   OPENING.bgOld = scene.background; scene.background = new THREE.Color(0x05081a);
   OPENING.baseR = window.innerWidth < 820 ? 42 : 29.2;
   OPENING.t = 0;
@@ -3800,6 +3801,7 @@ function finishIntro() {
   OPENING.on = false; OPENING.done = true;
   world.visible = true; dust.visible = true; sunGlow.visible = true;
   try { sky.visible = true; } catch (e) {}
+  try { clouds.forEach(c => { c.g.visible = (moodIndex !== 2); }); } catch (e) {}
   scene.background = OPENING.bgOld || null;
   if (OPENING.cloud) { scene.remove(OPENING.cloud); OPENING.cloud.geometry.dispose(); OPENING.cloud.material.dispose(); OPENING.cloud = null; OPENING.geo = null; }
   document.body.classList.remove('intro-on');
@@ -3826,6 +3828,7 @@ function updateIntro(dt) {
       OPENING.swapped = true;
       world.visible = true; dust.visible = true; sunGlow.visible = true;
       try { sky.visible = true; } catch (e) {}
+      try { clouds.forEach(c => { c.g.visible = (moodIndex !== 2); }); } catch (e) {}
       scene.background = OPENING.bgOld || null;
     }
     if (c >= 1) finishIntro();
@@ -4261,6 +4264,7 @@ function hideDuckAsk() {
   if (el) el.classList.remove('on');
 }
 function showDuckAsk() {
+  if (document.body.classList.contains('intro-on')) return;
   if (document.body.classList.contains('panel-open') || document.body.classList.contains('riding')) return;
   if (riding || document.body.classList.contains('panel-open')) return;
   const el = document.getElementById('duckAsk');
@@ -4276,7 +4280,13 @@ document.getElementById('daNo').onclick = () => {
 try {
   if (!sessionStorage.getItem('duckAskShown')) {
     sessionStorage.setItem('duckAskShown', '1');
-    setTimeout(showDuckAsk, 3100);
+    setTimeout(() => {
+      const go = () => {
+        if (window.OPENING && !OPENING.done) { setTimeout(go, 400); return; }
+        setTimeout(showDuckAsk, 500);
+      };
+      go();
+    }, 3100);
   }
 } catch (e) {}
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hideDuckAsk(); });
