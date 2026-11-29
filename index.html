@@ -180,7 +180,7 @@ body.riding #labels{opacity:0}
 
 /* ---------- panel ---------- */
 .panel{
-  position:fixed;top:0;right:0;height:100%;width:clamp(640px,60vw,1500px);z-index:20;
+  position:fixed;top:0;right:0;height:100%;width:clamp(680px,70vw,1640px);z-index:20;
   display:flex;flex-direction:column;
   background:rgba(255,252,247,.93);
   backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
@@ -194,8 +194,8 @@ body.riding #labels{opacity:0}
   background:radial-gradient(closest-side,rgba(120,150,255,.22),rgba(255,190,160,.14) 55%,transparent 72%);
   filter:blur(6px)}
 .panel-head .eyebrow{font-size:11px;letter-spacing:2.4px;color:#8792a3;text-transform:uppercase;margin-bottom:9px}
-.panel-head h2{margin:0;font-size:34px;line-height:1.3;letter-spacing:.6px;font-family:var(--serif);font-weight:600;color:#14202f}
-.panel-head p{margin:10px 0 0;font-size:18.5px;color:var(--ink-2);line-height:1.76;max-width:38em}
+.panel-head h2{margin:0;font-size:40px;line-height:1.3;letter-spacing:.6px;font-family:var(--serif);font-weight:600;color:#14202f}
+.panel-head p{margin:10px 0 0;font-size:23px;color:var(--ink-2);line-height:1.76;max-width:38em}
 .close{
   position:absolute;top:22px;right:24px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
   background:rgba(255,255,255,.7);cursor:pointer;font-size:16px;color:#43536a;line-height:1;
@@ -205,32 +205,32 @@ body.riding #labels{opacity:0}
 .panel-body{padding:26px 34px 40px;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;scrollbar-width:thin}
 .panel-body::-webkit-scrollbar{width:6px}
 .panel-body::-webkit-scrollbar-thumb{background:rgba(60,90,140,.2);border-radius:3px}
-.foot-note{padding:15px 34px 22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3);letter-spacing:.3px;flex:0 0 auto}
+.foot-note{padding:15px 34px 22px;border-top:1px solid var(--line);font-size:16px;color:var(--ink-3);letter-spacing:.3px;flex:0 0 auto}
 
 /* ---------- shared bits ---------- */
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:14px;box-shadow:0 10px 30px rgba(24,45,90,.055)}
-.card h3{margin:0 0 8px;font-size:22px;letter-spacing:.2px;color:#16233a}
-.card .meta{font-size:14.5px;color:var(--ink-3);letter-spacing:.5px}
-.card p{margin:11px 0 0;font-size:19px;line-height:1.8;color:#39485c}
+.card h3{margin:0 0 10px;font-size:28px;letter-spacing:.2px;color:#16233a}
+.card .meta{font-size:17.5px;color:var(--ink-3);letter-spacing:.5px}
+.card p{margin:12px 0 0;font-size:25px;line-height:1.72;color:#39485c}
 .card ul{margin:8px 0 0;padding-left:17px}
-.card li{font-size:18.4px;line-height:1.78;color:#39485c;margin-bottom:4px}
-.quote{border-left:2px solid #2f6bff;padding:11px 0 11px 17px;margin-top:15px;font-size:18.6px;color:#22406b;line-height:1.78;background:linear-gradient(90deg,rgba(47,107,255,.055),transparent)}
+.card li{font-size:24.5px;line-height:1.7;color:#39485c;margin-bottom:4px}
+.quote{border-left:3px solid #2f6bff;padding:12px 0 12px 18px;margin-top:15px;font-size:25px;color:#22406b;line-height:1.78;background:linear-gradient(90deg,rgba(47,107,255,.055),transparent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-.chip{font-size:14.5px;padding:5px 12px;border-radius:999px;background:#f1f4fa;color:#42536a;letter-spacing:.3px}
+.chip{font-size:17.5px;padding:6px 14px;border-radius:999px;background:#f1f4fa;color:#42536a;letter-spacing:.3px}
 .chip.blue{background:var(--accent-soft);color:#1e4ed8}
-.sec-title{font-size:14.5px;letter-spacing:2px;color:#8b95a4;margin:24px 0 11px;text-transform:uppercase}
+.sec-title{font-size:17px;letter-spacing:2px;color:#8b95a4;margin:24px 0 11px;text-transform:uppercase}
 .sec-title:first-child{margin-top:4px}
-.tabs{display:flex;gap:6px;padding:4px;background:#f0f3f8;border-radius:999px;margin-bottom:14px}
-.tabs button{flex:1;border:0;background:transparent;padding:10px 4px;font-size:15px;border-radius:999px;cursor:pointer;color:#556;font-family:inherit;transition:.2s}
+.tabs{display:flex;gap:6px;padding:5px;background:#f0f3f8;border-radius:999px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:transparent;padding:12px 8px;font-size:25px;font-weight:600;border-radius:999px;cursor:pointer;color:#556;font-family:inherit;transition:.2s}
 .tabs button.on{background:#fff;color:#16233a;box-shadow:0 3px 10px rgba(30,60,120,.11)}
 .tabpane{display:none}.tabpane.on{display:block}
 
 /* ---- about ---- */
 .about-hero{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
 .portrait{width:112px;height:150px;object-fit:cover;object-position:50% 22%;border-radius:14px;box-shadow:0 10px 26px rgba(30,60,120,.16);flex:0 0 auto}
-.about-hero .who{font-size:17.6px;line-height:1.8;color:#3b4a5e}
+.about-hero .who{font-size:22px;line-height:1.8;color:#3b4a5e}
 .about-hero .who b{font-size:15px;letter-spacing:.5px;color:#17202e;display:block;margin-bottom:6px}
-.badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;border-radius:999px;padding:3px 8px;background:#eff3fb;color:#3b5470;margin:0 4px 4px 0}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:15px;border-radius:999px;padding:3px 8px;background:#eff3fb;color:#3b5470;margin:0 4px 4px 0}
 .badge.red{background:#fdeceb;color:#c04a3d}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px;position:relative;border-left:4px solid #d7deea;overflow:hidden}
@@ -394,36 +394,49 @@ body.riding #labels{opacity:0}
 .load-bar i{display:block;height:100%;width:35%;background:#2f6bff;border-radius:3px;animation:load 1.4s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
 
+/* v2.16 骑鸭到站：内容自上滑入 */
+.panel.ride-in .panel-body>*{animation:rideIn .6s cubic-bezier(.22,.9,.25,1) both}
+.panel.ride-in .panel-body>*:nth-child(2){animation-delay:.06s}
+.panel.ride-in .panel-body>*:nth-child(3){animation-delay:.12s}
+.panel.ride-in .panel-body>*:nth-child(4){animation-delay:.18s}
+.panel.ride-in .panel-body>*:nth-child(n+5){animation-delay:.24s}
+@keyframes rideIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
 /* ---------- ride hud ---------- */
 #ride{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:12;
   background:rgba(18,28,44,.86);color:#fff;border-radius:999px;padding:10px 18px;font-size:12.5px;
   display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:.35s;backdrop-filter:blur(8px)}
 #ride.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 /* v2.15 小鸭迎宾弹窗 */
-#duckAsk{position:fixed;left:50%;bottom:132px;z-index:30;display:none;align-items:center;gap:18px;
-  width:min(620px,calc(100vw - 40px));background:rgba(255,252,247,.97);
-  border:1px solid rgba(255,255,255,.92);border-radius:22px;padding:18px 22px;
-  box-shadow:0 20px 54px rgba(20,45,90,.18);backdrop-filter:blur(16px);
-  opacity:0;transform:translateX(-50%) translateY(16px) scale(.96);
-  transition:opacity .32s ease,transform .32s cubic-bezier(.2,1.5,.4,1)}
-#duckAsk.on{display:flex;opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
-.da-duck{font-size:46px;line-height:1;flex:0 0 auto;animation:daBob 1.7s ease-in-out infinite}
-@keyframes daBob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(5deg)}}
-.da-title{font-size:20px;font-weight:700;color:#16233a;letter-spacing:.3px}
-.da-sub{font-size:15px;color:#54657c;margin-top:6px;line-height:1.6}
-.da-btns{display:flex;gap:10px;margin-top:13px;flex-wrap:wrap}
-#duckAsk button{border-radius:999px;padding:10px 20px;font-size:15.5px;cursor:pointer;font-family:inherit;border:1px solid transparent;transition:.2s}
+#duckAsk{position:fixed;left:50%;top:50%;z-index:31;display:none;align-items:center;gap:26px;
+  width:min(760px,calc(100vw - 48px));background:rgba(255,252,247,.98);
+  border:1px solid rgba(255,255,255,.92);border-radius:26px;padding:30px 34px;
+  box-shadow:0 30px 80px rgba(20,45,90,.26);backdrop-filter:blur(18px);
+  opacity:0;transform:translate(-50%,-50%) scale(.94);
+  transition:opacity .3s ease,transform .34s cubic-bezier(.2,1.5,.4,1)}
+#duckAsk.on{display:flex;opacity:1;transform:translate(-50%,-50%) scale(1)}
+.da-duck-wrap{flex:0 0 auto;text-align:center}
+.da-duck{font-size:88px;line-height:1;animation:daBob 1.7s ease-in-out infinite;transform-origin:50% 80%}
+.da-duck-tag{margin-top:8px;font-size:15px;color:#8a93a2;letter-spacing:.5px}
+@keyframes daBob{0%,100%{transform:translateY(0) rotate(-6deg) scale(1)}50%{transform:translateY(-10px) rotate(6deg) scale(1.03)}}
+.da-title{font-size:31px;font-weight:700;color:#16233a;letter-spacing:.4px}
+.da-sub{font-size:19px;color:#54657c;margin-top:9px;line-height:1.65}
+.da-btns{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+#duckAsk button{border-radius:999px;padding:15px 30px;font-size:20px;font-weight:600;cursor:pointer;font-family:inherit;border:1px solid transparent;transition:.2s}
 #daYes{background:#2f6bff;color:#fff;box-shadow:0 8px 22px rgba(47,107,255,.3)}
 #daYes:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(47,107,255,.36)}
 #daNo{background:#fff;color:#54657c;border-color:#e3e9f2}
 #daNo:hover{background:#f7fafd}
 @media (max-width:820px){
-  #duckAsk{left:12px;right:12px;bottom:92px;width:auto;padding:15px 16px;gap:14px;transform:translateY(14px) scale(.96)}
+  #duckAsk{left:12px;right:12px;top:auto;bottom:100px;width:auto;padding:18px 16px;gap:14px;
+    transform:translateY(14px) scale(.97)}
   #duckAsk.on{transform:none}
-  .da-duck{font-size:38px}
-  .da-title{font-size:17px}
-  .da-sub{font-size:13.5px}
-  #duckAsk button{font-size:14px;padding:9px 16px}
+  .da-duck{font-size:52px}
+  .da-duck-tag{font-size:11.5px;margin-top:4px}
+  .da-title{font-size:20px}
+  .da-sub{font-size:14.5px}
+  .da-btns{flex-direction:column;align-items:stretch;gap:10px;margin-top:14px}
+  #duckAsk button{font-size:16px;padding:12px 18px;width:100%;text-align:center}
 }
 
 #ride button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit}
@@ -435,7 +448,7 @@ body.riding #labels{opacity:0}
 @keyframes varietyPop{0%{transform:scale(.82) rotate(-2deg)}55%{transform:scale(1.08) rotate(1deg)}100%{transform:scale(1) rotate(0)}}
 
 /* 宽屏（面板 >= 780px 内容区） */
-@media (min-width:1460px){
+@media (min-width:1740px){
   .cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
   .cardgrid .card{margin-bottom:0;display:flex;flex-direction:column}
   .tabpane.on.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
@@ -490,6 +503,12 @@ body.clay-on #brandName{letter-spacing:.06em}
   .panel-head p{font-size:14.5px}
   .panel-body{padding:18px 18px 30px}
   .card p,.card li{font-size:15.6px}
+  .tabs button{font-size:16px;padding:9px 4px;font-weight:500}
+  .card .meta{font-size:13px}
+  .sec-title{font-size:12.5px}
+  .chip{font-size:13px}
+  .quote{font-size:15.6px}
+  .foot-note{font-size:12px}
   .card h3{font-size:17px}
   .strip{grid-template-columns:1fr;gap:12px}
   .strip.single{grid-template-columns:minmax(0,100%)}
@@ -518,7 +537,7 @@ body.clay-on #brandName{letter-spacing:.06em}
 
 <div class="hud hud-meta">
   <span>LOCAL <b id="metaClock">--:--</b></span>
-  <span>V2.15 · 单文件 3D 作品集</span>
+  <span>V2.16 · 单文件 3D 作品集</span>
 </div>
 
 <div class="hud hint">拖拽旋转 · 滚轮缩放 · 点击小岛上的物件进入模块</div>
@@ -551,7 +570,10 @@ body.clay-on #brandName{letter-spacing:.06em}
 
 <div id="ride"><span>🐥 骑上小鸭，一站一站看</span><button id="rideStop">下岛 ESC</button></div>
 <div id="duckAsk">
-  <div class="da-duck">🐥</div>
+  <div class="da-duck-wrap">
+    <div class="da-duck">🐥</div>
+    <div class="da-duck-tag">嗨，我是小鸭</div>
+  </div>
   <div class="da-body">
     <div class="da-title">我带你参观一下吧？</div>
     <div class="da-sub">我会一站一站飞，把工作室、经历、作品、爱好、足迹和联系方式依次展开。</div>
@@ -2203,6 +2225,9 @@ function openPanelNow(id, focus) {
   pBody.innerHTML = '';
   pBody.scrollTop = 0;
   RENDER[id]();
+  if (typeof riding !== 'undefined' && riding) {
+    panel.classList.remove('ride-in'); void panel.offsetWidth; panel.classList.add('ride-in');
+  } else { panel.classList.remove('ride-in'); }
   panel.classList.add('open');
   document.body.classList.add('panel-open');
   document.querySelectorAll('#dock button').forEach(b => b.classList.toggle('active', b.dataset.go === id));
@@ -2818,6 +2843,7 @@ const RIDE_STOPS = [
 ];
 let RIDE_DWELL = (window.innerWidth / window.innerHeight < 0.8) ? 6.2 : 7.6, RIDE_SPEED = (window.innerWidth / window.innerHeight < 0.8) ? 1.95 : 1.55;
 let rideScrollMax = 0, rideScrollDur = 0, rideDwell = 6.2, rideUserScroll = false;
+let rideTabs = [], rideTabI = 0, ridePaneTotal = 7.2;
 const easeIO = u => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
 const rideEl = document.getElementById('ride');
 const rideText = rideEl ? rideEl.querySelector('span') : null;
@@ -2943,11 +2969,16 @@ function updateCamera(dt) {
       setRideText(`第 ${rideI + 1} / ${RIDE_STOPS.length} 站 · 前往 ${st.n}`);
       if (u >= 1) {
         ridePhase = 'dwell'; rideT = 0;
+        closePanel();
         openPanel(st.id, false);
         rideUserScroll = false;
+        rideTabs = Array.from(pBody.querySelectorAll('.tabs button'));
+        rideTabI = 0;
         rideScrollMax = Math.max(0, pBody.scrollHeight - pBody.clientHeight);
-        rideScrollDur = rideScrollMax / 40;              // 40px/秒的阅读速度
-        rideDwell = Math.min(24, 1.2 + 1.8 + rideScrollDur + 1.8);
+        rideScrollDur = rideScrollMax / 38;              // 38px/秒的阅读速度
+        rideDwell = rideTabs.length > 1
+          ? Math.min(46, 2.2 + rideTabs.length * ridePaneTotal)
+          : Math.min(30, 2.2 + rideScrollDur + 2.4);
       }
     } else {
       camPos.set(st.cx, st.cy, st.cz);
@@ -2963,15 +2994,29 @@ function updateCamera(dt) {
       duck.scale.y = duck.scale.z = duck.scale.x;
       // 镜头目标右移，让物件落在左侧可见区（右侧是面板）
       lookWant.set(st.x, st.ty, st.z).addScaledVector(rt, 2.4);
-      const st0 = 1.2;
-      if (rideScrollMax > 1 && !rideUserScroll && rideT > st0) {
-        pBody.scrollTop = rideScrollMax * easeIO(Math.min(1, (rideT - st0) / rideScrollDur));
+      const st0 = 1.1;
+      let paneT = rideT, tail, pageTag = '';
+      if (rideTabs.length > 1) {
+        const idx = Math.min(rideTabs.length - 1, Math.floor(rideT / ridePaneTotal));
+        if (idx !== rideTabI) {
+          rideTabI = idx;
+          rideTabs[idx].click();
+          pBody.scrollTop = 0;
+          rideScrollMax = Math.max(0, pBody.scrollHeight - pBody.clientHeight);
+          rideScrollDur = rideScrollMax / 38;
+        }
+        paneT = rideT - rideTabI * ridePaneTotal;
+        pageTag = ` · 第 ${rideTabI + 1}/${rideTabs.length} 页`;
       }
-      const tail = rideUserScroll ? '慢慢看，看完再走' :
-        (rideT < st0 ? '先看这一段' : (rideT < st0 + rideScrollDur ? '自动往下翻' : '这一站看完了'));
-      setRideText(`第 ${rideI + 1} / ${RIDE_STOPS.length} 站 · ${st.n} · ${tail}`);
+      if (rideScrollMax > 1 && !rideUserScroll && paneT > st0) {
+        pBody.scrollTop = rideScrollMax * easeIO(Math.min(1, (paneT - st0) / rideScrollDur));
+      }
+      tail = rideUserScroll ? '慢慢看，看完再走' :
+        (paneT < st0 ? '先看这一段' : (paneT < st0 + rideScrollDur ? '自动往下翻' : '这一页看完了'));
+      setRideText(`第 ${rideI + 1} / ${RIDE_STOPS.length} 站 · ${st.n}${pageTag} · ${tail}`);
       if (rideT >= rideDwell) {
         pBody.scrollTop = 0;
+        rideTabs = [];
         closePanel();
         rideI++;
         if (rideI >= RIDE_STOPS.length) { endRide(); return; }
