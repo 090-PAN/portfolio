@@ -630,7 +630,7 @@ body.mood-night .qr-card,body.mood-night .mail-card{background:rgba(255,255,255,
 body.mood-night .mail-card input,body.mood-night .mail-card textarea{background:rgba(255,255,255,.08);border-color:rgba(255,205,120,.22);color:#efe6d3}
 
 /* ================= V2.20 · 粒子开场 ================= */
-#introFlash{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;
+#introFlash{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;transition:opacity .42s ease-out;
   background:radial-gradient(closest-side at 50% 56%, rgba(255,255,255,.98), rgba(255,236,206,.82) 42%, rgba(255,214,150,0) 74%)}
 #introSkip{position:fixed;inset:0;z-index:56;cursor:pointer;background:transparent}
 #introHint{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:57;
@@ -2377,18 +2377,31 @@ function sfxRideGo() {
   [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.2, 'triangle', 0.05), i * 95));
   setTimeout(() => tone(392, 0.35, 'sine', 0.035), 380);
 }
-// 音乐：浏览器合成的 4 小节循环（不是原曲，只当氛围音）
-const MUSIC_BARS = [[261.6, 329.6, 392, 329.6], [220, 261.6, 329.6, 261.6], [174.6, 261.6, 349.2, 261.6], [196, 246.9, 392, 246.9]];
+// 音乐：浏览器合成的 8 小节氛围曲（和弦琶音 + 低音垫，非原曲）
+const MUSIC_BARS = [
+  [349.2, 440.0, 523.2, 659.3, 523.2, 440.0],   // Fmaj7
+  [329.6, 392.0, 493.8, 587.3, 493.8, 392.0],   // Em7
+  [293.7, 349.2, 440.0, 523.2, 440.0, 349.2],   // Dm7
+  [261.6, 329.6, 392.0, 493.8, 392.0, 329.6],   // Cmaj7
+  [349.2, 523.2, 659.3, 880.0, 659.3, 523.2],   // Fmaj7 高八度
+  [329.6, 493.8, 587.3, 784.0, 587.3, 493.8],   // Em7 高八度
+  [293.7, 440.0, 523.2, 698.5, 523.2, 440.0],   // Dm7 高八度
+  [261.6, 392.0, 493.8, 659.3, 493.8, 392.0]    // Cmaj7 高八度
+];
 let musicTimer = null, musicIdx = 0;
 function musicStep() {
-  const bar = MUSIC_BARS[Math.floor(musicIdx / 4) % 4];
-  const f = bar[musicIdx % 4];
-  tone(f, 0.6, 'triangle', 0.05);
-  if (musicIdx % 4 === 0) tone(f * 0.5, 0.8, 'sine', 0.035);
+  const bar = MUSIC_BARS[Math.floor(musicIdx / 6) % MUSIC_BARS.length];
+  const f = bar[musicIdx % 6];
+  tone(f, 0.85, 'triangle', 0.038);
+  if (musicIdx % 6 === 0) {
+    tone(f * 0.5, 1.1, 'sine', 0.042);
+    tone(f * 0.25, 1.4, 'sine', 0.028);
+  }
+  if (musicIdx % 24 === 0) setTimeout(() => tone(1046.5, 0.5, 'sine', 0.02), 240);
   musicIdx++;
 }
 function stopMusic() { if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } }
-function toggleMusic() { if (musicTimer) { stopMusic(); return false; } ac(); musicStep(); musicTimer = setInterval(musicStep, 340); return true; }
+function toggleMusic() { if (musicTimer) { stopMusic(); return false; } ac(); musicStep(); musicTimer = setInterval(musicStep, 300); return true; }
 /* 全局氛围音：进站就开，浏览器要求一次点击才出声 */
 let ambOn = false;
 const soundBtn = document.getElementById('soundBtn');
@@ -2399,7 +2412,7 @@ function syncSoundUI() {
   soundBtn.textContent = ambOn ? '🔊 音乐' : '🔇 已静音';
 }
 function ensureTimer() {
-  if (!musicTimer) { musicStep(); musicTimer = setInterval(musicStep, 340); }
+  if (!musicTimer) { musicStep(); musicTimer = setInterval(musicStep, 300); }
 }
 function startAmbient() {
   ac(); ensureTimer();
@@ -3686,7 +3699,7 @@ decoReady = true;
 
 
 /* ================= V2.20 · 粒子汇聚 → 凝结成岛 开场 ================= */
-const OPENING = { on: false, t: 0, dur: 2.1, cond: 0.8, swapped: false, cloud: null, geo: null, fx: null, done: false };
+const OPENING = { on: false, t: 0, dur: 2.1, cond: 1.15, swapped: false, cloud: null, geo: null, fx: null, done: false };
 function buildIntroCloud() {
   const mobile = window.innerWidth < 820;
   const MAX = mobile ? 11000 : 30000;
@@ -3778,7 +3791,7 @@ function buildIntroCloud() {
         gl_FragColor = vec4(vC * a * 1.15, a);
       }`
   });
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0x66e8ff, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false });
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0x4fe6ff, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false });
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.975, 1.0, 200, 1), ringMat);
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.5; ring.visible = false;
   scene.add(ring);
@@ -3786,6 +3799,12 @@ function buildIntroCloud() {
   cloud.frustumCulled = false;
   scene.add(cloud);
   return { cloud, geo, uni, ring, ringMat };
+}
+function setWorldReveal(rr) {
+  if (!OPENING.mats) return;
+  if (rr >= 999) { for (const e of OPENING.mats) { e.m.opacity = e.op; e.m.transparent = e.tr; } return; }
+  const a = rr < 0 ? 0 : rr > 1 ? 1 : rr;
+  for (const e of OPENING.mats) { e.m.transparent = true; e.m.opacity = e.op * a; }
 }
 function startIntro(prewarm) {
   if (OPENING.on || OPENING.done) return;
@@ -3799,6 +3818,30 @@ function startIntro(prewarm) {
   OPENING.geo = OPENING.fx.geo;
   OPENING.ring = OPENING.fx.ring;
   OPENING.ringMat = OPENING.fx.ringMat;
+  if (!OPENING.mats) {
+    OPENING.mats = [];
+    const seen = new Set();
+    world.traverse(o => {
+      const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      ms.forEach(m => {
+        if (!m || seen.has(m) || !('opacity' in m)) return;
+        seen.add(m);
+        let d = 999;
+        world.updateMatrixWorld(true);
+        world.traverse(q => {
+          const qm = q.material;
+          if (!qm) return;
+          const same = Array.isArray(qm) ? qm.indexOf(m) >= 0 : qm === m;
+          if (!same) return;
+          const wp = new THREE.Vector3(); q.getWorldPosition(wp);
+          const dd = Math.hypot(wp.x, wp.z);
+          if (dd < d) d = dd;
+        });
+        OPENING.mats.push({ m, tr: !!m.transparent, op: m.opacity, d });
+      });
+    });
+  }
+  setWorldReveal(-999);
   world.visible = false; dust.visible = false; sunGlow.visible = false;
   try { sky.visible = false; } catch (e) {}
   try { clouds.forEach(c => { c.g.visible = false; }); } catch (e) {}
@@ -3814,6 +3857,7 @@ function finishIntro() {
   try { clouds.forEach(c => { c.g.visible = (moodIndex !== 2); }); } catch (e) {}
   scene.background = OPENING.bgOld || null;
   if (OPENING.cloud) { scene.remove(OPENING.cloud); OPENING.cloud.geometry.dispose(); OPENING.cloud.material.dispose(); OPENING.cloud = null; OPENING.geo = null; }
+  setWorldReveal(9999);
   if (OPENING.ring) { OPENING.ring.visible = false; scene.remove(OPENING.ring); OPENING.ring.geometry.dispose(); OPENING.ringMat.dispose(); OPENING.ring = null; OPENING.ringMat = null; }
   document.body.classList.remove('intro-on');
   const hint = document.getElementById('introHint');
@@ -3829,24 +3873,30 @@ function updateIntro(dt) {
   OPENING.t += dt;
   const uT = Math.min(1, OPENING.t / OPENING.dur);
   if (!OPENING.live) { OPENING.fx.uni.uT.value = 0; return; }
-  if (OPENING.ring && uT > 0.66) {
-    const rk = Math.min(1, (uT - 0.66) / 0.34);
-    OPENING.ring.visible = true;
-    OPENING.ring.scale.setScalar(5.8 + rk * 6.4);
-    OPENING.ringMat.opacity = 0.95 * Math.sin(Math.PI * rk);
-    if (rk >= 1) OPENING.ring.visible = false;
-  }
   OPENING.fx.uni.uT.value = uT;
   want.r = (OPENING.baseR + 12) - 12 * (1 - Math.pow(1 - uT, 2));
   want.phi = 0.95 - 0.13 * (1 - uT);
   if (uT >= 1) {
-    const c = Math.min(1, (OPENING.t - OPENING.dur) / OPENING.cond);
-    OPENING.fx.uni.uAlpha.value = Math.max(0, 1 - c * 1.25);
+    const c = Math.max(0, Math.min(1, (OPENING.t - OPENING.dur) / OPENING.cond));
+    /* 环形扫描：环从岛心向外推开，扫过的区域逐渐显形 */
+    const rr = 1.2 + 12.2 * c;
+    if (OPENING.ring) {
+      OPENING.ring.visible = true;
+      OPENING.ring.scale.setScalar(rr);
+      OPENING.ringMat.opacity = 0.95 * Math.pow(Math.sin(Math.PI * Math.min(1, c * 0.99)), 0.85);
+    }
+    const reveal = Math.min(1, Math.max(0, (rr - 1.4) / 9.2));
+    const rv = reveal * reveal * (3 - 2 * reveal);
+    OPENING.fx.uni.uAlpha.value = Math.max(0, 1 - c * 1.15);
     const fl = document.getElementById('introFlash');
-    if (fl) fl.style.opacity = Math.pow(Math.sin(Math.PI * Math.min(1, c)), 0.65) * 0.9;
-    if (c > 0.42 && !OPENING.swapped) {
+    if (fl) {
+      const t = Math.min(1, Math.max(0, (c - 0.5) / 0.5));
+      fl.style.opacity = String(Math.pow(Math.sin(Math.PI * t), 0.8) * 0.5);
+    }
+    if (c > 0.55 && !OPENING.swapped) {
       OPENING.swapped = true;
-      world.visible = true; dust.visible = true; sunGlow.visible = true;
+      world.visible = true; setWorldReveal(9999);
+      dust.visible = true; sunGlow.visible = true;
       try { sky.visible = true; } catch (e) {}
       try { clouds.forEach(c => { c.g.visible = (moodIndex !== 2); }); } catch (e) {}
       scene.background = OPENING.bgOld || null;
@@ -3861,6 +3911,7 @@ if (_introSkipEl) {
     if (fl) fl.style.opacity = 0.9;
     try { sky.visible = true; } catch (e) {}
     world.visible = true; dust.visible = true; sunGlow.visible = true;
+    setWorldReveal(9999);
     setTimeout(() => { if (fl) fl.style.opacity = 0; }, 260);
     finishIntro();
   });
